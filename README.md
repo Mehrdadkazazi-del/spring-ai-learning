@@ -1,0 +1,85 @@
+# Spring AI Learning
+
+Lesson 02 introduces Spring AI auto-configuration and synchronous chat through an OpenAI-compatible provider. It is the first model integration for the Fiat financial AI learning project.
+
+| Component | Version |
+| --- | --- |
+| Java target | 21 |
+| Spring Boot | 4.2.0 |
+| Spring AI | 2.1.0, managed by the Spring AI BOM |
+| Maven Wrapper distribution | 3.9.16 |
+| Web stack | Spring MVC and Actuator |
+
+## Run locally
+
+The server listens on `127.0.0.1:8090`. Open the repository as a Maven project in IntelliJ IDEA, select JDK 21 or a compatible newer JDK, and reload the Maven project.
+
+- **Spring AI Learning - Local** activates `dev`. It starts without credentials and exposes the Actuator endpoints used in the lesson. Valid chat requests return HTTP 503 with `AI chat is disabled.` Invalid requests still return HTTP 400.
+- **Spring AI Learning - OpenAI** activates `dev,openai`. It adds the chat model, client and service. This configuration presets GapGPT's base URL (`https://api.gapgpt.ir/v1`) and chat model (`gpt-4o-mini`). Set `LLM_API_KEY` locally before running it. [GapGPT Chat Completions example](https://aigap.app/platform-v2/docs/use-cases/openwebui)
+
+The OpenAI configuration reads `LLM_API_KEY` from `gapgpt.local.properties` in the project root. This file is Git-ignored. For an environment-based setup, duplicate **Spring AI Learning - OpenAI** in **Run → Edit Configurations**, clear **Store as project file** in the duplicate, and add `LLM_API_KEY` under **Environment variables**. Edit `LLM_BASE_URL` and `LLM_MODEL` in the same list to use another provider or model. [IntelliJ environment variables](https://www.jetbrains.com/help/idea/program-arguments-and-environment-variables.html)
+
+Run the equivalent profiles with the Maven Wrapper.
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+```bash
+export LLM_BASE_URL='https://provider.example/v1'
+export LLM_MODEL='replace-with-the-model-id-issued-by-your-provider'
+read -rsp 'Provider API key: ' LLM_API_KEY
+echo
+export LLM_API_KEY
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev,openai
+```
+
+## Configure GapCode or another compatible provider
+
+Use the values from the provider's account settings or API documentation. GapCode's URL, supported models and compatibility with the SDK's Chat Completions request format must be confirmed with GapCode.
+
+| Environment variable | Value |
+| --- | --- |
+| `LLM_BASE_URL` | Full OpenAI-compatible API base, with the path prefix required by the provider. For a provider whose endpoint is `https://provider.example/v1/chat/completions`, use `https://provider.example/v1`. |
+| `LLM_API_KEY` | API key issued by the provider. Pass it through the local environment or secret store. |
+| `LLM_MODEL` | Exact API model identifier issued by the provider. |
+
+The SDK appends `/chat/completions` to the configured path. The app preserves the provider's prefix and rejects repeated `v1` path segments and a `/chat/completions` suffix. A trailing slash is accepted. The transport uses a five-second connect timeout, a 25-second request timeout per attempt and at most one SDK retry after the first attempt for eligible failures. Eligible retries may increase the elapsed time. [Spring AI OpenAI chat reference](https://docs.spring.io/spring-ai/reference/2.1-SNAPSHOT/integrations/models/openai/chat.html)
+
+## REST API
+
+| Method and path | Behavior |
+| --- | --- |
+| `POST /api/v1/ai/chat` | Returns `answer`. |
+| `POST /api/v1/ai/chat/metadata` | Returns `answer`, `model`, `usage`, `finishReason` and `latencyMs`. |
+| `GET /actuator/health` | Returns application health. |
+| `GET /actuator/beans` | Lists registered beans and their scopes with the `dev` profile. |
+| `GET /actuator/conditions` | Shows auto-configuration matches with the `dev` profile. |
+
+Send `Content-Type: application/json` and a JSON object such as `{"message":"What is Spring AI?"}`. The MVC boundary accepts one nonblank message of at most 10,000 Java UTF-16 code units. Unavailable response fields are JSON `null`. Omitted token usage is returned as `"usage": null`. A successful provider response with no assistant text can return HTTP 200 with a null answer. `latencyMs` is measured locally and includes the synchronous SDK work. Requests are independent and each receives the default system message.
+
+Use **Import** in Postman and select [the collection](postman/spring-ai-learning.postman_collection.json). It already sets `baseUrl` to `http://localhost:8090`. Start **Local** to try health, diagnostics, and validation. Start **OpenAI** to try chat and the two independent messages.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Guice `ArtifactHandlerManager` injector error | Select IntelliJ's **Bundled (Maven 3)** or use the project's Maven 3.9.16 wrapper and reload Maven. |
+| IntelliJ reports JVM target 5 | Reload Maven, verify the module bytecode target is 21, and verify a Java SDK is selected. |
+| Port 8090 is occupied | Stop your other instance or temporarily select a free port, then update the Postman `baseUrl`. |
+| HTTP 400 | Supply a nonblank `message` within the input limit and send valid JSON. |
+| HTTP 502 | Check the API base, model ID, key and provider access. Provider 401/403 is returned as 502 because the app owns the upstream credentials. |
+| HTTP 503 | The chat integration is disabled, or the provider is unavailable or rate limiting requests. Read the Problem Details `detail` field. |
+| HTTP 504 | The provider timed out. Check connectivity and provider status. |
+| Missing dependency or plugin | Allow the Maven Wrapper and Maven Central downloads, then reload Maven. |
+
+`beans` and `conditions` are enabled only by `dev`. Use that profile on the loopback interface for local learning. `env` and `configprops` are outside the exposure list.
+
+## Lesson notes
+
+- [Architecture](docs/lesson-02-architecture.md)
+- [Auto-configuration](docs/lesson-02-autoconfiguration.md)
+- [Request lifecycle and IntelliJ breakpoints](docs/lesson-02-request-lifecycle.md)
+- [Exercises and interview questions](docs/lesson-02-exercises.md)
+
+Run the automated checks with `./mvnw clean test`. They exercise MVC through MockMvc and use an in-process interceptor for the provider response. They require no provider account or network access to an LLM.

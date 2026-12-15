@@ -1,0 +1,63 @@
+package com.fiat.spring_ai_learning;
+
+import com.fiat.spring_ai_learning.service.AiService;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@SpringBootTest
+@ActiveProfiles("dev")
+class SpringAiLearningApplicationTests {
+
+    @Autowired
+    private WebApplicationContext context;
+
+    private MockMvc mvc;
+
+    @BeforeEach
+    void setUp() {
+        mvc = MockMvcBuilders.webAppContextSetup(context).build();
+    }
+
+    @Test
+    void contextLoads() {
+        assertThat(context.getBeansOfType(ChatModel.class)).isEmpty();
+        assertThat(context.getBeansOfType(ChatClient.Builder.class)).isEmpty();
+        assertThat(context.containsBean("fiatChatClient")).isFalse();
+        assertThat(context.getBeansOfType(AiService.class)).isEmpty();
+    }
+
+    @Test
+    void chatEndpointsReturnServiceUnavailableWhenDisabled() throws Exception {
+        for (String endpoint : new String[]{"/api/v1/ai/chat", "/api/v1/ai/chat/metadata"}) {
+            mvc.perform(post(endpoint).contentType(MediaType.APPLICATION_JSON).content("""
+                    {"message":"What is Spring AI?"}
+                    """))
+                    .andExpect(status().isServiceUnavailable())
+                    .andExpect(jsonPath("$.detail").value("AI chat is disabled."));
+        }
+    }
+
+    @Test
+    void devExposesOnlyTheLessonActuatorEndpoints() throws Exception {
+        mvc.perform(get("/actuator/health")).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("UP"));
+        mvc.perform(get("/actuator/beans")).andExpect(status().isOk());
+        mvc.perform(get("/actuator/conditions")).andExpect(status().isOk());
+        mvc.perform(get("/actuator/env")).andExpect(status().isNotFound());
+        mvc.perform(get("/actuator/configprops")).andExpect(status().isNotFound());
+    }
+}
