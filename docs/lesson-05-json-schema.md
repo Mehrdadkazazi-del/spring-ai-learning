@@ -1,0 +1,9 @@
+# Lesson 05 · JSON and JSON Schema
+
+JSON encodes data. For example, `{"difficulty":"BEGINNER"}` is a JSON object. JSON Schema describes the acceptable shape of an instance. A schema can specify object properties, require their presence, limit enum values, and describe array elements. A JSON document can be syntactically valid and violate its schema.
+
+In 2.1.0, `BeanOutputConverter` passes its captured Java `Type` to `JsonSchemaGenerator.generateForType`. The generator uses victools, its Jackson and Swagger modules, and Spring AI's own schema module. The output declares Draft 2020-12. For these types, properties are required by default, Java enums become string enums, and object schemas with declared properties get `additionalProperties: false`. Inspect the array's `items` for `GENERIC` and nested properties for `NESTED`. The `@Schema(nullable = true)` annotation lets the required `clarificationQuestion` property contain JSON null. [Spring AI 2.1.0 schema source](https://github.com/spring-projects/spring-ai/blob/v2.1.0/spring-ai-model/src/main/java/org/springframework/ai/util/json/schema/JsonSchemaGenerator.java)
+
+The generator does not install a Bean Validation module. The lesson's `@NotBlank` and `@Size` constraints do not produce minimum lengths, item counts or maximum lengths. The required list and enum types come from the schema generator's rules. Nested `@Valid` tells Jakarta Validator to cascade through the Java object. The shape of the nested object comes from its Java type.
+
+`getJsonSchema()` returns the schema text. `getFormat()` returns human-readable instructions for a model, including the schema text for a bean target. In Spring AI 2.1.0, converters without a schema return `StructuredOutputConverter.NO_JSON_SCHEMA`, the empty string. This is how the app distinguishes schema availability for `MAP` and `LIST`.

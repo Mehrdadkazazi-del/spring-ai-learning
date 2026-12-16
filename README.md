@@ -103,3 +103,11 @@ Import the updated Postman collection and open **Lesson 04 - Advanced Prompt Eng
 - [Prompt design](docs/lesson-04-prompt-engineering.md), [composition](docs/lesson-04-prompt-composition.md) and [grounding](docs/lesson-04-context-grounding.md)
 - [Prompt safety](docs/lesson-04-prompt-safety.md), [token budgets](docs/lesson-04-token-budget.md) and [evaluation](docs/lesson-04-prompt-evaluation.md)
 - [Exercises and IntelliJ breakpoints](docs/lesson-04-exercises.md) and [implementation report](docs/lesson-04-implementation-report.md)
+
+## Lesson 05 · Structured output
+
+Start **Spring AI Learning - Local** and open the **Lesson 05 — Structured Output** Postman folder. The schema, format, conversion and validation requests under `/api/v1/ai/structured` run with `dev` alone. Inference uses the existing `dev,openai` configuration. The native examples request provider features whose GapGPT compatibility remains unverified.
+
+- [Lesson walkthrough and endpoint contracts](docs/lesson-05-structured-output.md)
+- [IntelliJ source study](docs/lesson-05-source-study.md) and [exercises](docs/lesson-05-exercises.md)
+- [Implementation and verification report](docs/lesson-05-implementation-report.md)

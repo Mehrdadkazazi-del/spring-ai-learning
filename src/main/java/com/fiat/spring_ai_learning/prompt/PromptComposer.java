@@ -10,6 +10,7 @@ import java.util.Map;
 
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
+import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
@@ -56,6 +57,10 @@ public final class PromptComposer {
 
     public Composition assistant(PromptVersion version, FinancialContext context, String question) {
         return compose(versions.get(version).createMessage(), fixtures.get(context), List.of(), question);
+    }
+
+    public Composition grounded(SystemMessage instructions, FinancialContext context, String question) {
+        return compose(instructions, fixtures.get(context), List.of(), question);
     }
 
     public Composition classification(PromptStrategy strategy, FinancialContext context, String question) {

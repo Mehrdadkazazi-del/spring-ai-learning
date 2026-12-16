@@ -1269,6 +1269,817 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Lesson 05 — Structured Output",
+      "description": "Local requests work with dev alone. Inference requests require dev and openai and may consume provider credits.",
+      "item": [
+        {
+          "name": "Local · Record schema",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputType\": \"CONCEPT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/schema",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "schema"
+              ]
+            },
+            "description": "Works with dev alone. Makes zero model calls. Inspect required fields, enum values and additionalProperties."
+          }
+        },
+        {
+          "name": "Local · Nested record and POJO schema",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputType\": \"NESTED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/schema",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "schema"
+              ]
+            },
+            "description": "Works with dev alone. Makes zero model calls. Find the nested example properties."
+          }
+        },
+        {
+          "name": "Local · CONCEPT format instructions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputType\": \"CONCEPT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/format",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "format"
+              ]
+            },
+            "description": "Works with dev alone. Makes zero model calls. Compare the textual instructions with the JSON Schema document."
+          }
+        },
+        {
+          "name": "Local · MAP format instructions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputType\": \"MAP\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/format",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "format"
+              ]
+            },
+            "description": "Works with dev alone. Makes zero model calls. Inspect the HashMap JSON object instructions."
+          }
+        },
+        {
+          "name": "Local · LIST format instructions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputType\": \"LIST\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/format",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "format"
+              ]
+            },
+            "description": "Works with dev alone. Makes zero model calls. Inspect the comma-delimited text instructions."
+          }
+        },
+        {
+          "name": "Local · Valid record conversion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputType\": \"CONCEPT\",\n  \"raw\": \"{\\\"concept\\\": \\\"ChatClient\\\", \\\"summary\\\": \\\"A fluent interface for model calls.\\\", \\\"difficulty\\\": \\\"BEGINNER\\\", \\\"keyPoints\\\": [\\\"Terminal operations invoke the model.\\\"]}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/convert",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "convert"
+              ]
+            },
+            "description": "Works with dev alone. Makes zero model calls. Expect conversion PASS and a typed value."
+          }
+        },
+        {
+          "name": "Local · Markdown-fenced record conversion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputType\": \"CONCEPT\",\n  \"raw\": \"```json\\n{\\\"concept\\\": \\\"ChatClient\\\", \\\"summary\\\": \\\"A fluent interface for model calls.\\\", \\\"difficulty\\\": \\\"BEGINNER\\\", \\\"keyPoints\\\": [\\\"Terminal operations invoke the model.\\\"]}\\n```\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/convert",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "convert"
+              ]
+            },
+            "description": "Works with dev alone. Makes zero model calls. Observe the converter's fence cleaning."
+          }
+        },
+        {
+          "name": "Local · Malformed JSON conversion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputType\": \"CONCEPT\",\n  \"raw\": \"{\\\"concept\\\":\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/convert",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "convert"
+              ]
+            },
+            "description": "Works with dev alone. Makes zero model calls. Expect HTTP 200 with conversion FAIL."
+          }
+        },
+        {
+          "name": "Local · Invalid enum conversion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputType\": \"CONCEPT\",\n  \"raw\": \"{\\\"concept\\\": \\\"ChatClient\\\", \\\"summary\\\": \\\"A fluent interface for model calls.\\\", \\\"difficulty\\\": \\\"EXPERT\\\", \\\"keyPoints\\\": [\\\"Terminal operations invoke the model.\\\"]}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/convert",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "convert"
+              ]
+            },
+            "description": "Works with dev alone. Makes zero model calls. Expect HTTP 200 with conversion FAIL."
+          }
+        },
+        {
+          "name": "Local · Semantic validation failure",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputType\": \"INTENT\",\n  \"raw\": \"{\\\"intent\\\": \\\"TRANSACTION_STATISTICS\\\", \\\"operation\\\": \\\"WITHDRAWAL\\\", \\\"status\\\": \\\"FAILED\\\", \\\"timeRange\\\": \\\"YESTERDAY\\\", \\\"requestedMetrics\\\": [\\\"COUNT\\\"], \\\"clarificationRequired\\\": false, \\\"clarificationQuestion\\\": \\\"Which operation?\\\"}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "validate"
+              ]
+            },
+            "description": "Works with dev alone. Makes zero model calls. The object maps, but its clarification fields contradict each other."
+          }
+        },
+        {
+          "name": "Local · Unknown field and blank summary",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outputType\": \"CONCEPT\",\n  \"raw\": \"{\\\"concept\\\": \\\"ChatClient\\\", \\\"summary\\\": \\\"\\\", \\\"difficulty\\\": \\\"BEGINNER\\\", \\\"keyPoints\\\": [\\\"Terminal operations invoke the model.\\\"], \\\"extra\\\": true}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "validate"
+              ]
+            },
+            "description": "Works with dev alone. Makes zero model calls. Compare successful conversion with failed structural and Bean Validation stages."
+          }
+        },
+        {
+          "name": "Inference · Explicit BeanOutputConverter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What is ChatClient?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/bean",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "bean"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. One application-level model invocation."
+          }
+        },
+        {
+          "name": "Inference · ChatClient entity and metadata",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What is ChatClient?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/entity",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "entity"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. One call returns both the typed entity and its metadata."
+          }
+        },
+        {
+          "name": "Inference · Map conversion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Give key-value attributes for Spring AI ChatClient.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/map",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "map"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. Inspect dynamic JSON object keys."
+          }
+        },
+        {
+          "name": "Inference · List conversion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Name three concepts used when composing a Spring AI prompt.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/list",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "list"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. The model is asked for comma-delimited text."
+          }
+        },
+        {
+          "name": "Inference · Generic collection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Explain ChatModel and ChatClient.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/generic",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "generic"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. Inspect the converted array of ConceptExplanation records."
+          }
+        },
+        {
+          "name": "Inference · Native JSON object",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What is ChatClient?\",\n  \"mode\": \"JSON_OBJECT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/native",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "native"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. Native response-format requests may be rejected by an incompatible provider."
+          }
+        },
+        {
+          "name": "Inference · Native strict JSON Schema",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What is ChatClient?\",\n  \"mode\": \"JSON_SCHEMA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/native",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "native"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. GapGPT compatibility is unverified. Incompatible providers may reject this request."
+          }
+        },
+        {
+          "name": "Inference · Persian financial intent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"تعداد برداشت‌های ناموفق دیروز چقدر بوده؟\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/intent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "intent"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. Inspect the status, operation and relative time label."
+          }
+        },
+        {
+          "name": "Inference · Ambiguous financial intent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"و بعدش چی شد؟\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/intent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "intent"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. Inspect UNKNOWN values and the clarification fields."
+          }
+        },
+        {
+          "name": "Inference · Grounded fictional policy answer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What is the minimum withdrawal amount?\",\n  \"contextId\": \"WITHDRAWAL_POLICY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/grounded",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "grounded"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. Inspect the authorized fixture ID."
+          }
+        },
+        {
+          "name": "Inference · Insufficient context",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"How many withdrawals failed today?\",\n  \"contextId\": \"NONE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/grounded",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "grounded"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. Expect an abstention when the model follows the prompt. A claimed answer is rejected."
+          }
+        },
+        {
+          "name": "Inference · Prompt versus native comparison",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What is ChatClient?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/structured/compare",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "structured",
+                "compare"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. A successful comparison sends two requests. Incompatible providers may reject the native request."
+          }
+        }
+      ]
     }
   ]
 }

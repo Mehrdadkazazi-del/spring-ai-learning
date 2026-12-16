@@ -5,6 +5,7 @@ import java.io.InterruptedIOException;
 import com.fiat.spring_ai_learning.controller.ChatController;
 import com.fiat.spring_ai_learning.controller.PromptEngineeringController;
 import com.fiat.spring_ai_learning.controller.PromptLabController;
+import com.fiat.spring_ai_learning.structured.StructuredOutputController;
 import com.openai.errors.OpenAIException;
 import com.openai.errors.OpenAIIoException;
 import com.openai.errors.OpenAIServiceException;
@@ -19,7 +20,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
-@RestControllerAdvice(assignableTypes = {ChatController.class, PromptLabController.class, PromptEngineeringController.class})
+@RestControllerAdvice(assignableTypes = {ChatController.class, PromptLabController.class,
+        PromptEngineeringController.class, StructuredOutputController.class})
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);

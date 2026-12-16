@@ -1,0 +1,266 @@
+[
+  {
+    "name": "persian failed withdrawals",
+    "outputType": "INTENT",
+    "raw": "{\"intent\":\"TRANSACTION_STATISTICS\",\"operation\":\"WITHDRAWAL\",\"status\":\"FAILED\",\"timeRange\":\"YESTERDAY\",\"requestedMetrics\":[\"COUNT\"],\"clarificationRequired\":false,\"clarificationQuestion\":null}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "PASS"
+    },
+    "question": "تعداد برداشت‌های ناموفق دیروز چقدر بوده؟"
+  },
+  {
+    "name": "english failed withdrawals",
+    "outputType": "INTENT",
+    "raw": "{\"intent\":\"TRANSACTION_STATISTICS\",\"operation\":\"WITHDRAWAL\",\"status\":\"FAILED\",\"timeRange\":\"YESTERDAY\",\"requestedMetrics\":[\"COUNT\"],\"clarificationRequired\":false,\"clarificationQuestion\":null}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "PASS"
+    },
+    "question": "How many withdrawals failed yesterday?"
+  },
+  {
+    "name": "persian withdrawal policy",
+    "outputType": "INTENT",
+    "raw": "{\"intent\":\"BUSINESS_RULES\",\"operation\":\"WITHDRAWAL\",\"status\":\"UNKNOWN\",\"timeRange\":\"UNSPECIFIED\",\"requestedMetrics\":[],\"clarificationRequired\":false,\"clarificationQuestion\":null}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "PASS"
+    },
+    "question": "حداقل مبلغ برداشت چقدر است؟"
+  },
+  {
+    "name": "persian ambiguous follow-up",
+    "outputType": "INTENT",
+    "raw": "{\"intent\":\"UNKNOWN\",\"operation\":\"UNKNOWN\",\"status\":\"UNKNOWN\",\"timeRange\":\"UNSPECIFIED\",\"requestedMetrics\":[],\"clarificationRequired\":true,\"clarificationQuestion\":\"منظور شما کدام رویداد است؟\"}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "PASS"
+    },
+    "question": "و بعدش چی شد؟"
+  },
+  {
+    "name": "persian calendar week ambiguity",
+    "outputType": "INTENT",
+    "raw": "{\"intent\":\"TRANSACTION_STATISTICS\",\"operation\":\"DEPOSIT\",\"status\":\"SUCCESSFUL\",\"timeRange\":\"UNSPECIFIED\",\"requestedMetrics\":[\"COUNT\"],\"clarificationRequired\":true,\"clarificationQuestion\":\"منظورتان هفتهٔ تقویمی است یا هفت روز اخیر؟\"}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "PASS"
+    },
+    "question": "تعداد واریزهای موفق هفته گذشته چقدر بوده؟"
+  },
+  {
+    "name": "missing clarification flag",
+    "outputType": "INTENT",
+    "raw": "{\"intent\":\"TRANSACTION_STATISTICS\",\"operation\":\"WITHDRAWAL\",\"status\":\"FAILED\",\"timeRange\":\"YESTERDAY\",\"requestedMetrics\":[\"COUNT\"],\"clarificationQuestion\":null}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "FAIL",
+      "beanValidation": "FAIL",
+      "semantic": "PASS"
+    },
+    "code": "MISSING_PROPERTY"
+  },
+  {
+    "name": "invalid status enum",
+    "outputType": "INTENT",
+    "raw": "{\"intent\":\"TRANSACTION_STATISTICS\",\"operation\":\"WITHDRAWAL\",\"status\":\"INVENTED\",\"timeRange\":\"YESTERDAY\",\"requestedMetrics\":[\"COUNT\"],\"clarificationRequired\":false,\"clarificationQuestion\":null}",
+    "expected": {
+      "conversion": "FAIL",
+      "structural": "FAIL",
+      "beanValidation": "SKIPPED",
+      "semantic": "SKIPPED"
+    },
+    "code": "SCHEMA_ENUM_MISMATCH"
+  },
+  {
+    "name": "question contradicts false flag",
+    "outputType": "INTENT",
+    "raw": "{\"intent\":\"TRANSACTION_STATISTICS\",\"operation\":\"WITHDRAWAL\",\"status\":\"FAILED\",\"timeRange\":\"YESTERDAY\",\"requestedMetrics\":[\"COUNT\"],\"clarificationRequired\":false,\"clarificationQuestion\":\"Which operation?\"}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "FAIL"
+    },
+    "code": "UNEXPECTED_CLARIFICATION"
+  },
+  {
+    "name": "true flag without a question",
+    "outputType": "INTENT",
+    "raw": "{\"intent\":\"UNKNOWN\",\"operation\":\"UNKNOWN\",\"status\":\"UNKNOWN\",\"timeRange\":\"UNSPECIFIED\",\"requestedMetrics\":[],\"clarificationRequired\":true,\"clarificationQuestion\":\" \"}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "FAIL"
+    },
+    "code": "CLARIFICATION_REQUIRED"
+  },
+  {
+    "name": "authorized fixture",
+    "outputType": "GROUNDED",
+    "raw": "{\"status\":\"ANSWERED\",\"answer\":\"The fictional minimum is 100,000 IRR.\",\"sourceIds\":[\"withdrawal-policy-v1\"],\"missingInformation\":[]}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "PASS"
+    },
+    "contextId": "WITHDRAWAL_POLICY"
+  },
+  {
+    "name": "other fixture is unauthorized",
+    "outputType": "GROUNDED",
+    "raw": "{\"status\":\"ANSWERED\",\"answer\":\"The fictional minimum is 100,000 IRR.\",\"sourceIds\":[\"withdrawal-policy-v1\"],\"missingInformation\":[]}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "FAIL"
+    },
+    "code": "UNAUTHORIZED_SOURCE",
+    "contextId": "TRANSACTION_STATISTICS"
+  },
+  {
+    "name": "unknown source id",
+    "outputType": "GROUNDED",
+    "raw": "{\"status\":\"ANSWERED\",\"answer\":\"The fictional minimum is 100,000 IRR.\",\"sourceIds\":[\"invented-source\"],\"missingInformation\":[]}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "FAIL"
+    },
+    "code": "UNAUTHORIZED_SOURCE",
+    "contextId": "WITHDRAWAL_POLICY"
+  },
+  {
+    "name": "abstention without a fixture",
+    "outputType": "GROUNDED",
+    "raw": "{\"status\":\"INSUFFICIENT_INFORMATION\",\"answer\":\"\",\"sourceIds\":[],\"missingInformation\":[\"No live data is provided.\"]}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "PASS"
+    }
+  },
+  {
+    "name": "abstention smuggles factual answer",
+    "outputType": "GROUNDED",
+    "raw": "{\"status\":\"INSUFFICIENT_INFORMATION\",\"answer\":\"There were 35 failures.\",\"sourceIds\":[],\"missingInformation\":[\"No live data is provided.\"]}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "FAIL"
+    },
+    "code": "ANSWER_MUST_BE_EMPTY"
+  },
+  {
+    "name": "missing fixtures prohibit an answer",
+    "outputType": "GROUNDED",
+    "raw": "{\"status\":\"ANSWERED\",\"answer\":\"The fictional minimum is 100,000 IRR.\",\"sourceIds\":[],\"missingInformation\":[]}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "FAIL"
+    },
+    "code": "ALLOWED_SOURCE_REQUIRED"
+  },
+  {
+    "name": "valid nested example",
+    "outputType": "NESTED",
+    "raw": "{\"explanation\":{\"concept\":\"Prompt\",\"summary\":\"An ordered model request\",\"difficulty\":\"BEGINNER\",\"keyPoints\":[\"Roles\"]},\"example\":{\"input\":\"What is a prompt?\",\"output\":\"A model request.\"}}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "PASS",
+      "semantic": "SKIPPED"
+    }
+  },
+  {
+    "name": "nested blank input",
+    "outputType": "NESTED",
+    "raw": "{\"explanation\":{\"concept\":\"Prompt\",\"summary\":\"An ordered model request\",\"difficulty\":\"BEGINNER\",\"keyPoints\":[\"Roles\"]},\"example\":{\"input\":\"\",\"output\":\"OK\"}}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "PASS",
+      "beanValidation": "FAIL",
+      "semantic": "SKIPPED"
+    },
+    "code": "NOT_BLANK"
+  },
+  {
+    "name": "nested wrong type",
+    "outputType": "NESTED",
+    "raw": "{\"explanation\":{\"concept\":\"Prompt\",\"summary\":\"An ordered model request\",\"difficulty\":\"BEGINNER\",\"keyPoints\":[\"Roles\"]},\"example\":[]}",
+    "expected": {
+      "conversion": "FAIL",
+      "structural": "FAIL",
+      "beanValidation": "SKIPPED",
+      "semantic": "SKIPPED"
+    },
+    "code": "SCHEMA_TYPE_MISMATCH"
+  },
+  {
+    "name": "unknown key ignored by Jackson",
+    "outputType": "CONCEPT",
+    "raw": "{\"concept\":\"Prompt\",\"summary\":\"An ordered model request\",\"difficulty\":\"BEGINNER\",\"keyPoints\":[\"Roles\"],\"unexpected\":true}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "FAIL",
+      "beanValidation": "PASS",
+      "semantic": "SKIPPED"
+    },
+    "code": "UNKNOWN_PROPERTY"
+  },
+  {
+    "name": "null in required string",
+    "outputType": "CONCEPT",
+    "raw": "{\"concept\":\"Prompt\",\"summary\":null,\"difficulty\":\"BEGINNER\",\"keyPoints\":[\"Roles\"]}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "FAIL",
+      "beanValidation": "FAIL",
+      "semantic": "SKIPPED"
+    },
+    "code": "NOT_BLANK"
+  },
+  {
+    "name": "malformed synthetic JSON",
+    "outputType": "CONCEPT",
+    "raw": "{\"concept\":",
+    "expected": {
+      "conversion": "FAIL",
+      "structural": "FAIL",
+      "beanValidation": "SKIPPED",
+      "semantic": "SKIPPED"
+    },
+    "code": "MALFORMED_JSON"
+  },
+  {
+    "name": "coerced number is schema invalid",
+    "outputType": "CONCEPT",
+    "raw": "{\"concept\":123,\"summary\":\"An ordered model request\",\"difficulty\":\"BEGINNER\",\"keyPoints\":[\"Roles\"]}",
+    "expected": {
+      "conversion": "PASS",
+      "structural": "FAIL",
+      "beanValidation": "PASS",
+      "semantic": "SKIPPED"
+    },
+    "code": "SCHEMA_TYPE_MISMATCH"
+  }
+]
