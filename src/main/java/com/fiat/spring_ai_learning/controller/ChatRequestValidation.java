@@ -5,12 +5,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.util.StringUtils;
 import org.springframework.web.server.ResponseStatusException;
 
-final class ChatRequestValidation {
+public final class ChatRequestValidation {
 
     private ChatRequestValidation() {
     }
 
-    static String message(String message) {
+    public static String message(String message) {
         return text("message", message, ChatRequest.MAX_MESSAGE_LENGTH);
     }
 

@@ -111,3 +111,9 @@ Start **Spring AI Learning - Local** and open the **Lesson 05 — Structured Out
 - [Lesson walkthrough and endpoint contracts](docs/lesson-05-structured-output.md)
 - [IntelliJ source study](docs/lesson-05-source-study.md) and [exercises](docs/lesson-05-exercises.md)
 - [Implementation and verification report](docs/lesson-05-implementation-report.md)
+
+## Lesson 06 · Session memory
+
+The development lab at `/api/v1/ai/memory` uses a separate ChatClient with Spring AI 2.1.0 session advisors. With `dev`, read or delete session history without credentials. With `dev,openai`, send successive messages using the same conversation ID and compare them with ordinary stateless chat.
+
+Open **Lesson 06 — Session Memory** in the existing Postman collection. See the [endpoint contracts, context window and IntelliJ breakpoints](docs/lesson-06-session-memory.md).

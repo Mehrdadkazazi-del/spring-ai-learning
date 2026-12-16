@@ -2080,6 +2080,322 @@
           }
         }
       ]
+    },
+    {
+      "name": "Lesson 06 — Session Memory",
+      "description": "Run A through D in order to compare continuity, isolation, stateless chat and deletion. Local history operations need only dev.",
+      "item": [
+        {
+          "name": "Inference · A1 · Start conversation-A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "chat"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. Start with an unused conversation ID or delete its history first.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": \"conversation-A\",\n  \"message\": \"My name is Mehrdad.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Inference · A2 · Ask a follow-up",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "chat"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. The prompt receives the previous user and assistant messages.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": \"conversation-A\",\n  \"message\": \"What is my name?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Local · Inspect conversation-A history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/history/conversation-A",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "history",
+                "conversation-A"
+              ]
+            },
+            "description": "With dev alone, returns the full stored user and assistant history in append order. No provider call."
+          }
+        },
+        {
+          "name": "Inference · B · Ask in conversation-B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "chat"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. A fresh conversation-B has no messages from conversation-A.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": \"conversation-B\",\n  \"message\": \"What is my name?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Inference · Compare ordinary stateless chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "chat"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. The ordinary chat endpoint sends only its system prompt and current message.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"What is my name?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Inference · C1 · Start a fictional financial conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "chat"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. Discuss the transaction status without asking for live statistics.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": \"fiat-demo\",\n  \"message\": \"می‌خواهم درباره برداشت‌های ناموفق دیروز صحبت کنیم.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Inference · C2 · Ask which status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "chat"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. The previous Persian turn provides a reference for the follow-up.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": \"fiat-demo\",\n  \"message\": \"منظورم کدام وضعیت تراکنش بود؟\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Local · D1 · Delete conversation-A",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/history/conversation-A",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "history",
+                "conversation-A"
+              ]
+            },
+            "description": "Returns 204, including when the session is already absent. No provider call."
+          }
+        },
+        {
+          "name": "Local · D2 · Verify deleted history is empty",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/history/conversation-A",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "history",
+                "conversation-A"
+              ]
+            },
+            "description": "Expect an empty messages array. No provider call."
+          }
+        },
+        {
+          "name": "Inference · D3 · Reuse the deleted ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "chat"
+              ]
+            },
+            "description": "Requires dev and openai. May consume provider credits. A new session is created and the old history is absent.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": \"conversation-A\",\n  \"message\": \"What is my name?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }
