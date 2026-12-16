@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 
 import com.fiat.spring_ai_learning.service.AiService;
+import com.fiat.spring_ai_learning.service.FiatChatInstructions;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.model.openai.autoconfigure.OpenAiConnectionDetails;
 import org.springframework.ai.openai.http.okhttp.OpenAiHttpClientBuilderCustomizer;
@@ -72,17 +73,7 @@ public class AiConfig {
     @Bean
     @ConditionalOnProperty(name = "spring.ai.chat.client.enabled", havingValue = "true")
     ChatClient fiatChatClient(ChatClient.Builder builder) {
-        return builder.defaultSystem("""
-                You are Fiat's AI assistant.
-
-                Answer questions clearly and accurately.
-                Answer in the user's language.
-                Never fabricate financial data.
-                If you do not have sufficient information,
-                explicitly state that you do not know.
-                Do not claim access to external systems,
-                databases, or tools that are not available.
-                """.stripTrailing()).build();
+        return builder.defaultSystem(FiatChatInstructions.SYSTEM_PROMPT).build();
     }
 
     @Bean

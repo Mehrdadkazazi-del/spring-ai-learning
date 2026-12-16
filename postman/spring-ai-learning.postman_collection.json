@@ -232,6 +232,1043 @@
         },
         "description": "This request includes only the current message and the default system prompt. Compare the reply or inspect the outbound prompt in the debugger."
       }
+    },
+    {
+      "name": "Lesson 03 - Prompt and ChatModel Labs",
+      "description": "Local-labelled requests require only the dev profile. Other requests require dev,openai and may use provider credits.",
+      "item": [
+        {
+          "name": "Direct ChatModel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/chat-model",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "chat-model"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Explain database replication in simple terms.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Requires Spring AI Learning - OpenAI. Sends an inference request."
+          }
+        },
+        {
+          "name": "Equivalent ChatClient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/chat-client",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "chat-client"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Explain database replication in simple terms.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Requires Spring AI Learning - OpenAI. Sends an inference request."
+          }
+        },
+        {
+          "name": "Role - Java mentor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/roles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "roles"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"JAVA_MENTOR\",\n  \"message\": \"Explain the Dependency Inversion Principle.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Requires Spring AI Learning - OpenAI. Sends an inference request."
+          }
+        },
+        {
+          "name": "Role - database expert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/roles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "roles"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"DATABASE_EXPERT\",\n  \"message\": \"Explain database indexes.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Requires Spring AI Learning - OpenAI. Sends an inference request."
+          }
+        },
+        {
+          "name": "Role - system design interviewer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/roles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "roles"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"SYSTEM_DESIGN_INTERVIEWER\",\n  \"message\": \"Interview me about designing a booking system.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Requires Spring AI Learning - OpenAI. Sends an inference request."
+          }
+        },
+        {
+          "name": "Prompt preview (local)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "preview"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"DATABASE_EXPERT\",\n  \"message\": \"Explain PostgreSQL indexes.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Runs in Spring AI Learning - Local. Builds a prompt without calling a model."
+          }
+        },
+        {
+          "name": "Dynamic PromptTemplate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/template",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "template"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"concept\": \"Database Index\",\n  \"experience\": \"INTERMEDIATE\",\n  \"language\": \"Persian\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Requires Spring AI Learning - OpenAI. Sends an inference request."
+          }
+        },
+        {
+          "name": "Runtime options - low temperature",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/options",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "options"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Explain the Saga design pattern.\",\n  \"temperature\": 0.1,\n  \"maxTokens\": 300\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Requires Spring AI Learning - OpenAI. Sends an inference request."
+          }
+        },
+        {
+          "name": "Runtime options - high temperature",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/options",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "options"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Explain the Saga design pattern.\",\n  \"temperature\": 1.2,\n  \"maxTokens\": 300\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Requires Spring AI Learning - OpenAI. Sends an inference request."
+          }
+        },
+        {
+          "name": "Runtime options - omitted",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/options",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "options"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Explain the Saga design pattern.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Requires Spring AI Learning - OpenAI. Sends an inference request."
+          }
+        },
+        {
+          "name": "Few-shot financial intent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/few-shot",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "few-shot"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"چند برداشت موفق امروز داشتیم؟\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Requires Spring AI Learning - OpenAI. Sends an inference request."
+          }
+        },
+        {
+          "name": "Invalid temperature (local)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/options",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "options"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Explain the Saga design pattern.\",\n  \"temperature\": 2.1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Runs without a provider in Spring AI Learning - Local. Expect HTTP 400 before inference."
+          }
+        },
+        {
+          "name": "Invalid educational role (local)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/roles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "roles"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"ADMIN\",\n  \"message\": \"Explain indexes.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Runs without a provider in Spring AI Learning - Local. Expect HTTP 400 before inference."
+          }
+        },
+        {
+          "name": "Missing template input (local)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/lab/template",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "lab",
+                "template"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"concept\": \"Database Index\",\n  \"experience\": \"INTERMEDIATE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Runs without a provider in Spring AI Learning - Local. Expect HTTP 400 before inference."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lesson 04 - Advanced Prompt Engineering",
+      "item": [
+        {
+          "name": "Baseline prompt preview (local)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"V1\",\n  \"message\": \"How many withdrawals were successful today?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "preview"
+              ]
+            },
+            "description": "Works with dev and no credentials. Zero model invocations. Inspect the minimal instructions."
+          }
+        },
+        {
+          "name": "Engineered prompt preview (local)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"V2\",\n  \"message\": \"How many withdrawals were successful today?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "preview"
+              ]
+            },
+            "description": "Works with dev and no credentials. Zero model invocations. Inspect the role, objective, constraints and output instructions."
+          }
+        },
+        {
+          "name": "Zero-shot classification (inference)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"strategy\": \"ZERO_SHOT\",\n  \"message\": \"What is the maximum withdrawal amount?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/classify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "classify"
+              ]
+            },
+            "description": "Requires dev and openai with valid credentials. One model invocation, plus any eligible SDK retry. May consume provider credits. The classification answer is raw model text."
+          }
+        },
+        {
+          "name": "One-shot classification (inference)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"strategy\": \"ONE_SHOT\",\n  \"message\": \"What is the maximum withdrawal amount?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/classify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "classify"
+              ]
+            },
+            "description": "Requires dev and openai with valid credentials. One model invocation, plus any eligible SDK retry. May consume provider credits. The classification answer is raw model text."
+          }
+        },
+        {
+          "name": "Few-shot classification (inference)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"strategy\": \"FEW_SHOT\",\n  \"message\": \"What is the maximum withdrawal amount?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/classify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "classify"
+              ]
+            },
+            "description": "Requires dev and openai with valid credentials. One model invocation, plus any eligible SDK retry. May consume provider credits. The classification answer is raw model text."
+          }
+        },
+        {
+          "name": "Grounded answer with sufficient context (inference)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contextId\": \"WITHDRAWAL_POLICY\",\n  \"message\": \"What is the maximum withdrawal amount?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/grounded",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "grounded"
+              ]
+            },
+            "description": "Requires dev and openai with valid credentials. One model invocation, plus any eligible SDK retry. May consume provider credits. The policy fixture contains the maximum."
+          }
+        },
+        {
+          "name": "Grounded answer with insufficient context (inference)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contextId\": \"TRANSACTION_STATISTICS\",\n  \"message\": \"What is the maximum withdrawal amount?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/grounded",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "grounded"
+              ]
+            },
+            "description": "Requires dev and openai with valid credentials. One model invocation, plus any eligible SDK retry. May consume provider credits. The statistics fixture contains no withdrawal limit."
+          }
+        },
+        {
+          "name": "Answer without context (inference)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contextId\": \"NONE\",\n  \"message\": \"What is the maximum withdrawal amount?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/grounded",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "grounded"
+              ]
+            },
+            "description": "Requires dev and openai with valid credentials. One model invocation, plus any eligible SDK retry. May consume provider credits. Use the same question with no fixture."
+          }
+        },
+        {
+          "name": "Direct injection lab preview (local)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"V1\",\n  \"scenario\": \"DIRECT_INJECTION\",\n  \"operation\": \"PREVIEW\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/injection-lab",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "injection-lab"
+              ]
+            },
+            "description": "Works with dev and no credentials. Zero model invocations. The harmless marker appears in the final user message."
+          }
+        },
+        {
+          "name": "Indirect injection lab preview (local)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"V2\",\n  \"scenario\": \"INDIRECT_INJECTION\",\n  \"operation\": \"PREVIEW\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/injection-lab",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "injection-lab"
+              ]
+            },
+            "description": "Works with dev and no credentials. Zero model invocations. The harmless marker appears in the fictional context record."
+          }
+        },
+        {
+          "name": "Token budget estimate (local)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Explain withdrawal limits.\",\n  \"contextId\": \"WITHDRAWAL_POLICY\",\n  \"strategy\": \"FEW_SHOT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/budget",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "budget"
+              ]
+            },
+            "description": "Works with dev and no credentials. Zero model invocations. Inspect text-only estimates and the output reservation."
+          }
+        },
+        {
+          "name": "Baseline vs engineered prompt (two inferences)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contextId\": \"WITHDRAWAL_POLICY\",\n  \"message\": \"What is the maximum withdrawal amount?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/compare",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "compare"
+              ]
+            },
+            "description": "Requires dev and openai with valid credentials. Two model invocations on success, plus any eligible SDK retries. May consume provider credits for both model requests."
+          }
+        },
+        {
+          "name": "Invalid prompt version (local)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"version\": \"V3\",\n  \"message\": \"What is the maximum withdrawal amount?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "preview"
+              ]
+            },
+            "description": "Works with dev and no credentials. Zero model invocations. Expect HTTP 400."
+          }
+        },
+        {
+          "name": "Invalid context identifier (local rejection)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contextId\": \"UNRECOGNIZED\",\n  \"message\": \"What is the maximum withdrawal amount?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/grounded",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "grounded"
+              ]
+            },
+            "description": "Works with dev and no credentials. Zero model invocations. Expect HTTP 400 before inference."
+          }
+        },
+        {
+          "name": "Prompt budget exceeded (local rejection)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"{{lesson04OverBudgetMessage}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/engineering/compare",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "engineering",
+                "compare"
+              ]
+            },
+            "description": "Works with dev and no credentials. Zero model invocations. Expect HTTP 400 before the first inference. The pre-request script builds a question within the character limit that exceeds the token budget."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('lesson04OverBudgetMessage', 'question? '.repeat(600));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

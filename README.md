@@ -75,7 +75,17 @@ Use **Import** in Postman and select [the collection](postman/spring-ai-learning
 
 `beans` and `conditions` are enabled only by `dev`. Use that profile on the loopback interface for local learning. `env` and `configprops` are outside the exposure list.
 
-## Lesson notes
+## Lesson 03 · Prompt and ChatModel labs
+
+The seven lab endpoints under `/api/v1/ai/lab` are available with `dev`. Select **Spring AI Learning - Local** for prompt preview and request validation. Select **Spring AI Learning - OpenAI** for the six inference routes. In Postman, open **Lesson 03 - Prompt and ChatModel Labs**. Requests labelled **(local)** run without credentials or provider calls.
+
+- [Direct ChatModel](docs/lesson-03-chat-model.md) and [Message hierarchy](docs/lesson-03-message-hierarchy.md)
+- [Prompt templates](docs/lesson-03-prompt-templates.md) and [ChatClient overloads](docs/lesson-03-chat-client.md)
+- [Runtime options](docs/lesson-03-runtime-options.md)
+- [Exercises and IntelliJ source study guide](docs/lesson-03-exercises.md)
+- [Implementation report and endpoint examples](docs/lesson-03-implementation-report.md)
+
+## Lesson 02 notes
 
 - [Architecture](docs/lesson-02-architecture.md)
 - [Auto-configuration](docs/lesson-02-autoconfiguration.md)
@@ -83,3 +93,13 @@ Use **Import** in Postman and select [the collection](postman/spring-ai-learning
 - [Exercises and interview questions](docs/lesson-02-exercises.md)
 
 Run the automated checks with `./mvnw clean test`. They exercise MVC through MockMvc and use an in-process interceptor for the provider response. They require no provider account or network access to an LLM.
+
+## Lesson 04 · Advanced prompt engineering
+
+The development lab at `/api/v1/ai/engineering` adds versioned assistant prompts, zero/one/few-shot classification, fictional fixture grounding, synthetic injection scenarios, token budgeting and deterministic checks. With `dev`, preview and budget work without provider credentials. Add `openai` for inference. A successful version comparison performs two model invocations and can consume provider credits.
+
+Import the updated Postman collection and open **Lesson 04 - Advanced Prompt Engineering**. Start with the two local previews.
+
+- [Prompt design](docs/lesson-04-prompt-engineering.md), [composition](docs/lesson-04-prompt-composition.md) and [grounding](docs/lesson-04-context-grounding.md)
+- [Prompt safety](docs/lesson-04-prompt-safety.md), [token budgets](docs/lesson-04-token-budget.md) and [evaluation](docs/lesson-04-prompt-evaluation.md)
+- [Exercises and IntelliJ breakpoints](docs/lesson-04-exercises.md) and [implementation report](docs/lesson-04-implementation-report.md)

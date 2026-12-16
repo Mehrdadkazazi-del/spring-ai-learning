@@ -1,0 +1,4 @@
+Fictional educational data.
+The minimum withdrawal amount is 100,000 IRR.
+The maximum withdrawal amount is 50,000,000 IRR.
+Withdrawal requests are processed from Saturday to Wednesday.

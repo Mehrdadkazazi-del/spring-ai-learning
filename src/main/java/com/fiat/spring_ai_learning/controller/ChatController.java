@@ -7,7 +7,6 @@ import com.fiat.spring_ai_learning.service.AiService;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,26 +25,14 @@ public class ChatController {
 
     @PostMapping(path = "/chat", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ChatResult chat(@RequestBody ChatRequest request) {
-        String message = validatedMessage(request);
+        String message = ChatRequestValidation.message(request.message());
         return new ChatResult(requireService().chat(message));
     }
 
     @PostMapping(path = "/chat/metadata", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ChatMetadataResult chatWithMetadata(@RequestBody ChatRequest request) {
-        String message = validatedMessage(request);
+        String message = ChatRequestValidation.message(request.message());
         return requireService().chatWithMetadata(message);
-    }
-
-    private static String validatedMessage(ChatRequest request) {
-        String message = request.message();
-        if (message != null && message.length() > ChatRequest.MAX_MESSAGE_LENGTH) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "message must be at most " + ChatRequest.MAX_MESSAGE_LENGTH + " characters.");
-        }
-        if (!StringUtils.hasText(message)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "message must contain non-whitespace text.");
-        }
-        return message;
     }
 
     private AiService requireService() {

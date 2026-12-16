@@ -73,11 +73,7 @@ class ChatEndpointsTests {
     @BeforeEach
     void setUp() {
         mvc = MockMvcBuilders.webAppContextSetup(context).build();
-        provider.requests.clear();
-        provider.replyStatus = 200;
-        provider.replyBody = COMPLETION.formatted(USAGE);
-        provider.timeout = false;
-        provider.applicationFailure = false;
+        provider.reset();
     }
 
     @Test
@@ -186,16 +182,33 @@ class ChatEndpointsTests {
         }
     }
 
-    private record CapturedRequest(String path, String body) {
+    record CapturedRequest(String path, String body) {
     }
 
-    private static final class ProviderStub implements Interceptor {
+    static final class ProviderStub implements Interceptor {
 
         private final List<CapturedRequest> requests = new ArrayList<>();
         private int replyStatus;
         private String replyBody;
         private boolean timeout;
         private boolean applicationFailure;
+
+        void reset() {
+            requests.clear();
+            replyStatus = 200;
+            replyBody = COMPLETION.formatted(USAGE);
+            timeout = false;
+            applicationFailure = false;
+        }
+
+        List<CapturedRequest> capturedRequests() {
+            return List.copyOf(requests);
+        }
+
+        void respond(int status, String body) {
+            replyStatus = status;
+            replyBody = body;
+        }
 
         @Override
         public Response intercept(Chain chain) throws IOException {
