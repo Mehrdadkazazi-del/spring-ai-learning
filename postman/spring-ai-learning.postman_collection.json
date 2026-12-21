@@ -2396,6 +2396,183 @@
           }
         }
       ]
+    },
+    {
+      "name": "Lesson 07 — Persistent Session Memory",
+      "description": "Use dev,openai,postgres-memory for chat. History and deletion also work with dev,postgres-memory. Follow docs/lesson-07-persistent-memory.md to inspect PostgreSQL before restarting the app and after deletion.",
+      "item": [
+        {
+          "name": "Start a persistent conversation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "chat"
+              ]
+            },
+            "description": "Use a fresh persistent-demo session.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": \"persistent-demo\",\n  \"message\": \"My project codename is Juniper.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ask a follow-up",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "chat"
+              ]
+            },
+            "description": "Inspect the session and events in PostgreSQL after this request, then restart only the app.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": \"persistent-demo\",\n  \"message\": \"What codename did I give you?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Read history after restart",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/history/persistent-demo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "history",
+                "persistent-demo"
+              ]
+            },
+            "description": "Expect the four messages from the first two turns."
+          }
+        },
+        {
+          "name": "Continue after restart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "chat"
+              ]
+            },
+            "description": "Use the same conversation ID and compare the latest turn with the full history.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversationId\": \"persistent-demo\",\n  \"message\": \"Use the codename from your last reply in a short sentence.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete the persistent conversation",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/history/persistent-demo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "history",
+                "persistent-demo"
+              ]
+            },
+            "description": "Expect HTTP 204. Re-run the SQL queries to verify the cascade."
+          }
+        },
+        {
+          "name": "Verify empty history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/memory/history/persistent-demo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "memory",
+                "history",
+                "persistent-demo"
+              ]
+            },
+            "description": "Expect an empty messages array."
+          }
+        }
+      ]
     }
   ]
 }

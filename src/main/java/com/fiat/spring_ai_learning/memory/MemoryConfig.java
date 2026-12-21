@@ -8,18 +8,36 @@ import org.springframework.ai.session.InMemorySessionRepository;
 import org.springframework.ai.session.SessionRepository;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
+import org.springframework.ai.session.jdbc.JdbcSessionRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 
 @Configuration(proxyBeanMethods = false)
 @Profile("dev")
 class MemoryConfig {
 
     @Bean
+    @Profile("!postgres-memory")
     SessionRepository sessionRepository() {
         return InMemorySessionRepository.builder().build();
+    }
+
+    @Bean
+    @Profile("postgres-memory")
+    SessionRepository postgresSessionRepository(
+            @Value("${MEMORY_DB_URL:jdbc:postgresql://127.0.0.1:5433/spring_ai_learning}") String url,
+            @Value("${MEMORY_DB_USER}") String username,
+            @Value("${MEMORY_DB_PASSWORD}") String password) {
+        var dataSource = new DriverManagerDataSource(url, username, password);
+        new ResourceDatabasePopulator(new ClassPathResource(
+                "org/springframework/ai/session/jdbc/schema-postgresql.sql")).execute(dataSource);
+        return JdbcSessionRepository.builder().dataSource(dataSource).build();
     }
 
     @Bean

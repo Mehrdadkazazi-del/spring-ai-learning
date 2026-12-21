@@ -117,3 +117,9 @@ Start **Spring AI Learning - Local** and open the **Lesson 05 — Structured Out
 The development lab at `/api/v1/ai/memory` uses a separate ChatClient with Spring AI 2.1.0 session advisors. With `dev`, read or delete session history without credentials. With `dev,openai`, send successive messages using the same conversation ID and compare them with ordinary stateless chat.
 
 Open **Lesson 06 — Session Memory** in the existing Postman collection. See the [endpoint contracts, context window and IntelliJ breakpoints](docs/lesson-06-session-memory.md).
+
+## Lesson 07 · Persistent session memory
+
+Add the `postgres-memory` profile to store Lesson 06 sessions in the dedicated PostgreSQL database on port 5433. With `dev,postgres-memory`, history and deletion work without a model. Add `openai` to chat through the existing provider configuration.
+
+The [Lesson 07 guide](docs/lesson-07-persistent-memory.md) covers Docker Compose setup, the two PostgreSQL IntelliJ configurations, the Postman restart exercise, and opt-in integration tests.

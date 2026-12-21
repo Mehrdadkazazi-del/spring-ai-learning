@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Spring AI Learning - PostgreSQL" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.fiat.spring_ai_learning.SpringAiLearningApplication" />
+    <module name="spring-ai-learning" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=dev,postgres-memory" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

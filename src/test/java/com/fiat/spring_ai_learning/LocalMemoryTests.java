@@ -5,6 +5,8 @@ import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.session.CreateSessionRequest;
+import org.springframework.ai.session.InMemorySessionRepository;
+import org.springframework.ai.session.SessionRepository;
 import org.springframework.ai.session.SessionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -26,6 +28,12 @@ class LocalMemoryTests {
 
     @Autowired private WebApplicationContext context;
     @Autowired private SessionService sessions;
+
+    @Test
+    void devSelectsOnlyTheInMemoryRepository() {
+        assertThat(context.getBeansOfType(SessionRepository.class).values())
+                .singleElement().isInstanceOf(InMemorySessionRepository.class);
+    }
 
     @Test
     void devCanReadAndDeleteLocalHistoryWithoutAModel() throws Exception {

@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Spring AI Learning - OpenAI + PostgreSQL" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.fiat.spring_ai_learning.SpringAiLearningApplication" />
+    <module name="spring-ai-learning" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=dev,openai,postgres-memory --spring.config.import=optional:file:./gapgpt.local.properties" />
+    <envs>
+      <env name="LLM_BASE_URL" value="https://api.gapgpt.ir/v1" />
+      <env name="LLM_MODEL" value="gpt-4o-mini" />
+    </envs>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
