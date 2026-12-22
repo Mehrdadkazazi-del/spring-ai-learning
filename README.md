@@ -123,3 +123,9 @@ Open **Lesson 06 — Session Memory** in the existing Postman collection. See th
 Add the `postgres-memory` profile to store Lesson 06 sessions in the dedicated PostgreSQL database on port 5433. With `dev,postgres-memory`, history and deletion work without a model. Add `openai` to chat through the existing provider configuration.
 
 The [Lesson 07 guide](docs/lesson-07-persistent-memory.md) covers Docker Compose setup, the two PostgreSQL IntelliJ configurations, the Postman restart exercise, and opt-in integration tests.
+
+## Lesson 08 · Embeddings and semantic search
+
+Enable the optional `embedding` profile to generate vectors, compare text, index documents, and retrieve similar documents through `/api/v1/ai/embedding`. Configure a separate OpenAI-compatible embedding provider with `EMBEDDING_*` variables. The lesson defaults to in-memory storage. Add `vector-postgres` to use the dedicated pgvector database on localhost port 5434.
+
+The [Lesson 08 guide](docs/lesson-08-embeddings.md) covers provider setup, PostgreSQL inspection, and the English and Persian exercises in **Lesson 08 — Embeddings and Semantic Search** in Postman.

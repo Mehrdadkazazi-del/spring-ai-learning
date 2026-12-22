@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Spring AI Learning - Lesson 02",
-    "description": "Use the Local run configuration for diagnostics and validation. Enable the OpenAI-compatible provider to send chat requests.",
+    "name": "Spring AI Learning",
+    "description": "Spring AI labs covering chat, prompts, structured output, session memory, and embeddings. Enable the profile for the lesson you are running.",
     "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -2570,6 +2570,187 @@
               ]
             },
             "description": "Expect an empty messages array."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lesson 08 — Embeddings and Semantic Search",
+      "description": "Enable the embedding profile and configure a real embedding provider. Index the six fictional documents before trying the English and Persian searches.",
+      "item": [
+        {
+          "name": "Embed a sentence",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Withdrawal requests require financial approval.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/embedding/embed",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "embedding",
+                "embed"
+              ]
+            },
+            "description": "Inspect the provider model, configured dimension count and actual float values."
+          }
+        },
+        {
+          "name": "Compare two phrases",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text1\": \"Withdrawal\",\n  \"text2\": \"Transfer money to a bank account\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/embedding/compare",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "embedding",
+                "compare"
+              ]
+            },
+            "description": "Inspect cosine similarity between the two vectors."
+          }
+        },
+        {
+          "name": "Index six fictional Fiat documents",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documents\": [\n    {\n      \"id\": \"withdrawal-en\",\n      \"text\": \"Fictional Fiat rule. A withdrawal releases wallet funds to a verified bank account after finance approval.\",\n      \"metadata\": {\n        \"category\": \"withdrawal\",\n        \"source\": \"fictional-fiat-lesson-08\"\n      }\n    },\n    {\n      \"id\": \"deposit-en\",\n      \"text\": \"Fictional Fiat rule. A deposit credits the wallet after the incoming bank transfer is matched to a reference.\",\n      \"metadata\": {\n        \"category\": \"deposit\",\n        \"source\": \"fictional-fiat-lesson-08\"\n      }\n    },\n    {\n      \"id\": \"settlement-en\",\n      \"text\": \"Fictional Fiat rule. Special settlement allows an eligible merchant to receive cleared proceeds ahead of the regular schedule after review.\",\n      \"metadata\": {\n        \"category\": \"special-settlement\",\n        \"source\": \"fictional-fiat-lesson-08\"\n      }\n    },\n    {\n      \"id\": \"direct-debit-fa\",\n      \"text\": \"مثال ساختگی فیات: برای برداشت مستقیم، مشتری ابتدا مجوز بانکی صادر می‌کند تا فروشنده بتواند مبلغ قبض را از حساب او دریافت کند.\",\n      \"metadata\": {\n        \"category\": \"direct-debit\",\n        \"source\": \"fictional-fiat-lesson-08\"\n      }\n    },\n    {\n      \"id\": \"recurring-fa\",\n      \"text\": \"مثال ساختگی فیات: برای پرداخت دوره‌ای، سامانه در روز تعیین‌شده هر ماه هزینه اشتراک را از کیف پول کسر می‌کند.\",\n      \"metadata\": {\n        \"category\": \"recurring-payments\",\n        \"source\": \"fictional-fiat-lesson-08\"\n      }\n    },\n    {\n      \"id\": \"accounting-fa\",\n      \"text\": \"مثال ساختگی فیات: تیم حسابداری هر شب مانده دفتر کل را با جمع تراکنش‌های ثبت‌شده تطبیق می‌دهد.\",\n      \"metadata\": {\n        \"category\": \"accounting\",\n        \"source\": \"fictional-fiat-lesson-08\"\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/embedding/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "embedding",
+                "documents"
+              ]
+            },
+            "description": "Re-run to replace the same document IDs."
+          }
+        },
+        {
+          "name": "Semantic search in English",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Who signs off before I can cash out?\",\n  \"topK\": 3,\n  \"similarityThreshold\": 0.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/embedding/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "embedding",
+                "search"
+              ]
+            },
+            "description": "Compare this result with a literal search for “cash out” in the dataset. Check whether withdrawal-en ranks highly."
+          }
+        },
+        {
+          "name": "Semantic search in Persian",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"چطور آبونمان ماهانه به شکل خودکار تسویه می‌شود؟\",\n  \"topK\": 3,\n  \"similarityThreshold\": 0.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/embedding/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "embedding",
+                "search"
+              ]
+            },
+            "description": "Compare this result with a literal search for «آبونمان» in the dataset. Check whether recurring-fa ranks highly."
           }
         }
       ]

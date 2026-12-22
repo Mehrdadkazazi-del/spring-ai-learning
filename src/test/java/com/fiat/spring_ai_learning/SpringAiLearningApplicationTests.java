@@ -5,6 +5,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.embedding.EmbeddingModel;
+import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
@@ -36,6 +38,8 @@ class SpringAiLearningApplicationTests {
     @Test
     void contextLoads() {
         assertThat(context.getBeansOfType(ChatModel.class)).isEmpty();
+        assertThat(context.getBeansOfType(EmbeddingModel.class)).isEmpty();
+        assertThat(context.getBeansOfType(VectorStore.class)).isEmpty();
         assertThat(context.getBeansOfType(ChatClient.Builder.class)).isEmpty();
         assertThat(context.containsBean("fiatChatClient")).isFalse();
         assertThat(context.getBeansOfType(AiService.class)).isEmpty();
@@ -50,6 +54,13 @@ class SpringAiLearningApplicationTests {
                     .andExpect(status().isServiceUnavailable())
                     .andExpect(jsonPath("$.detail").value("AI chat is disabled."));
         }
+    }
+
+    @Test
+    void embeddingEndpointIsAbsentWithoutItsProfile() throws Exception {
+        mvc.perform(post("/api/v1/ai/embedding/embed").contentType(MediaType.APPLICATION_JSON).content("""
+                {"text":"Withdrawal"}
+                """)).andExpect(status().isNotFound());
     }
 
     @Test

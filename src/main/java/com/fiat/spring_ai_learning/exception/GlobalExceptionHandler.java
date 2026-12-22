@@ -5,6 +5,7 @@ import java.io.InterruptedIOException;
 import com.fiat.spring_ai_learning.controller.ChatController;
 import com.fiat.spring_ai_learning.controller.PromptEngineeringController;
 import com.fiat.spring_ai_learning.controller.PromptLabController;
+import com.fiat.spring_ai_learning.embedding.EmbeddingController;
 import com.fiat.spring_ai_learning.memory.MemoryController;
 import com.fiat.spring_ai_learning.structured.StructuredOutputController;
 import com.openai.errors.OpenAIException;
@@ -22,7 +23,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice(assignableTypes = {ChatController.class, PromptLabController.class,
-        PromptEngineeringController.class, StructuredOutputController.class, MemoryController.class})
+        PromptEngineeringController.class, StructuredOutputController.class, MemoryController.class,
+        EmbeddingController.class})
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
@@ -41,7 +43,7 @@ public class GlobalExceptionHandler {
     ProblemDetail providerFailure(OpenAIException exception) {
         int upstreamStatus = exception instanceof OpenAIServiceException serviceException
                 ? serviceException.statusCode() : 0;
-        log.warn("Chat provider failure type={} upstreamStatus={}", exception.getClass().getSimpleName(), upstreamStatus);
+        log.warn("AI provider failure type={} upstreamStatus={}", exception.getClass().getSimpleName(), upstreamStatus);
 
         if (upstreamStatus == 408 || upstreamStatus == 504
                 || (exception instanceof OpenAIIoException
@@ -65,7 +67,7 @@ public class GlobalExceptionHandler {
         if (exception instanceof ErrorResponse error && error.getStatusCode().is4xxClientError()) {
             return ProblemDetail.forStatusAndDetail(error.getStatusCode(), "The request could not be processed.");
         }
-        log.error("Unexpected chat failure type={}", exception.getClass().getSimpleName());
+        log.error("Unexpected AI failure type={}", exception.getClass().getSimpleName());
         return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred.");
     }
 }
