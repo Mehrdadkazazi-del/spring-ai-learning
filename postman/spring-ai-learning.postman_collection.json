@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Spring AI Learning",
-    "description": "Spring AI labs covering chat, prompts, structured output, session memory, and embeddings. Enable the profile for the lesson you are running.",
+    "description": "Spring AI labs covering chat, prompts, structured output, session memory, embeddings, and document ETL. Enable the profile for the lesson you are running.",
     "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -2751,6 +2751,171 @@
               ]
             },
             "description": "Compare this result with a literal search for «آبونمان» in the dataset. Check whether recurring-fa ranks highly."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lesson 09 — Document Processing, Chunking, and ETL",
+      "item": [
+        {
+          "name": "Preview fictional Fiat TXT rules",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "docs/samples/fiat-withdrawal-rules.txt"
+                },
+                {
+                  "key": "sourceId",
+                  "type": "text",
+                  "value": "fiat-withdrawal-rules"
+                },
+                {
+                  "key": "category",
+                  "type": "text",
+                  "value": "operations"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/etl/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "etl",
+                "preview"
+              ]
+            },
+            "description": "Select docs/samples/fiat-withdrawal-rules.txt in the file field. Runs without an active embedding profile."
+          }
+        },
+        {
+          "name": "Preview fictional Fiat PDF rules",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "docs/samples/fiat-settlement-rules.pdf"
+                },
+                {
+                  "key": "sourceId",
+                  "type": "text",
+                  "value": "fiat-settlement-rules"
+                },
+                {
+                  "key": "category",
+                  "type": "text",
+                  "value": "operations"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/etl/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "etl",
+                "preview"
+              ]
+            },
+            "description": "Select docs/samples/fiat-settlement-rules.pdf in the file field. Runs without an active embedding profile."
+          }
+        },
+        {
+          "name": "Ingest fictional Fiat TXT rules",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "docs/samples/fiat-withdrawal-rules.txt"
+                },
+                {
+                  "key": "sourceId",
+                  "type": "text",
+                  "value": "fiat-withdrawal-rules"
+                },
+                {
+                  "key": "category",
+                  "type": "text",
+                  "value": "operations"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/etl/ingest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "etl",
+                "ingest"
+              ]
+            },
+            "description": "Select docs/samples/fiat-withdrawal-rules.txt in the file field. Start the application with the Lesson 8 embedding profile."
+          }
+        },
+        {
+          "name": "Ingest fictional Fiat PDF rules",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "docs/samples/fiat-settlement-rules.pdf"
+                },
+                {
+                  "key": "sourceId",
+                  "type": "text",
+                  "value": "fiat-settlement-rules"
+                },
+                {
+                  "key": "category",
+                  "type": "text",
+                  "value": "operations"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/etl/ingest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "etl",
+                "ingest"
+              ]
+            },
+            "description": "Select docs/samples/fiat-settlement-rules.pdf in the file field. Start the application with the Lesson 8 embedding profile."
           }
         }
       ]

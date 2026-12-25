@@ -1,5 +1,6 @@
 package com.fiat.spring_ai_learning.embedding;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -21,6 +22,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
@@ -29,6 +31,7 @@ import org.springframework.web.context.WebApplicationContext;
 import tools.jackson.databind.ObjectMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -162,6 +165,30 @@ class EmbeddingEndpointsTests {
         return request("/search", """
                 {"query":"send my balance to a bank", "topK":%d, "similarityThreshold":%s}
                 """.formatted(topK, threshold)).andExpect(status().isOk());
+    }
+
+    @Test
+    void etlRetriesRefreshOneSearchableChunkInTheLesson8Store() throws Exception {
+        var file = new MockMultipartFile("file", "rules.txt", "text/plain", "withdrawal".getBytes(StandardCharsets.UTF_8));
+        var preview = mvc.perform(multipart("/api/v1/ai/etl/preview").file(file)
+                        .param("sourceId", "fictional-rules").param("category", "operations"))
+                .andExpect(status().isOk()).andReturn();
+        String id = context.getBean(ObjectMapper.class).readTree(preview.getResponse().getContentAsByteArray())
+                .at("/chunks/0/id").asString();
+        try {
+            for (String category : List.of("operations", "finance")) {
+                mvc.perform(multipart("/api/v1/ai/etl/ingest").file(file)
+                                .param("sourceId", "fictional-rules").param("category", category))
+                        .andExpect(status().isOk()).andExpect(jsonPath("$.ingestedChunks").value(1));
+            }
+            search(10, 0.9).andExpect(jsonPath("$.length()").value(1))
+                    .andExpect(jsonPath("$[0].id").value(id))
+                    .andExpect(jsonPath("$[0].metadata.sourceId").value("fictional-rules"))
+                    .andExpect(jsonPath("$[0].metadata.category").value("finance"));
+        }
+        finally {
+            store.delete(List.of(id));
+        }
     }
 
     private ResultActions request(String endpoint, String body) throws Exception {

@@ -6,6 +6,7 @@ import com.fiat.spring_ai_learning.controller.ChatController;
 import com.fiat.spring_ai_learning.controller.PromptEngineeringController;
 import com.fiat.spring_ai_learning.controller.PromptLabController;
 import com.fiat.spring_ai_learning.embedding.EmbeddingController;
+import com.fiat.spring_ai_learning.etl.DocumentEtlController;
 import com.fiat.spring_ai_learning.memory.MemoryController;
 import com.fiat.spring_ai_learning.structured.StructuredOutputController;
 import com.openai.errors.OpenAIException;
@@ -24,7 +25,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice(assignableTypes = {ChatController.class, PromptLabController.class,
         PromptEngineeringController.class, StructuredOutputController.class, MemoryController.class,
-        EmbeddingController.class})
+        EmbeddingController.class, DocumentEtlController.class})
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);

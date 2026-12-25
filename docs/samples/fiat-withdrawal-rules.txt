@@ -1,0 +1,10 @@
+Fiat Withdrawal Rules | Fictional training example
+
+Standard withdrawals
+Before a withdrawal can be released, the reviewer verifies the destination bank account against the merchant's verified account record. An account change puts the withdrawal on hold until ownership has been confirmed.
+
+Large withdrawals
+A withdrawal over 5,000 training credits requires approval from two different Finance reviewers. Each reviewer records their decision and the reason in the case record. A reviewer who submitted the request cannot approve it.
+
+Failed payouts
+If the bank rejects a payout, the operations team records the bank's reason and checks the account details before attempting another payout. A second rejection sends the case to the settlement team for review.

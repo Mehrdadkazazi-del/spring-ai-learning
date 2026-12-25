@@ -1,5 +1,7 @@
 package com.fiat.spring_ai_learning;
 
+import java.nio.charset.StandardCharsets;
+
 import com.fiat.spring_ai_learning.service.AiService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,6 +12,7 @@ import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -17,6 +20,7 @@ import org.springframework.web.context.WebApplicationContext;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -61,6 +65,21 @@ class SpringAiLearningApplicationTests {
         mvc.perform(post("/api/v1/ai/embedding/embed").contentType(MediaType.APPLICATION_JSON).content("""
                 {"text":"Withdrawal"}
                 """)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void etlPreviewWorksWithoutEmbeddingsAndIngestReportsTheMissingStore() throws Exception {
+        var file = new MockMultipartFile("file", "rules.txt", "text/plain",
+                "Dual approval is required.".getBytes(StandardCharsets.UTF_8));
+        mvc.perform(multipart("/api/v1/ai/etl/preview").file(file)
+                        .param("sourceId", "fictional-rules").param("category", "operations"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.chunks[0].text").value("Dual approval is required."));
+        mvc.perform(multipart("/api/v1/ai/etl/ingest").file(file)
+                        .param("sourceId", "fictional-rules").param("category", "operations"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.detail").value(
+                        "No vector store is available. Enable the Lesson 8 embedding profile and configure its provider."));
     }
 
     @Test

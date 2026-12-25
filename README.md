@@ -129,3 +129,9 @@ The [Lesson 07 guide](docs/lesson-07-persistent-memory.md) covers Docker Compose
 Enable the optional `embedding` profile to generate vectors, compare text, index documents, and retrieve similar documents through `/api/v1/ai/embedding`. Configure a separate OpenAI-compatible embedding provider with `EMBEDDING_*` variables. The lesson defaults to in-memory storage. Add `vector-postgres` to use the dedicated pgvector database on localhost port 5434.
 
 The [Lesson 08 guide](docs/lesson-08-embeddings.md) covers provider setup, PostgreSQL inspection, and the English and Persian exercises in **Lesson 08 — Embeddings and Semantic Search** in Postman.
+
+## Lesson 09 · Document processing, chunking, and ETL
+
+Upload a UTF-8 TXT or text-based PDF to `POST /api/v1/ai/etl/preview` to inspect its chunks and metadata locally. `POST /api/v1/ai/etl/ingest` uses the Lesson 8 `embedding` profile and its vector store to make those chunks searchable.
+
+Open **Lesson 09 — Document Processing, Chunking, and ETL** in Postman. The [Lesson 09 guide](docs/lesson-09-document-etl.md) includes sample files, curl requests, and a Lesson 8 search exercise.
