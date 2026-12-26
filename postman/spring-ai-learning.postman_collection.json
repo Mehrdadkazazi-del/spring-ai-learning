@@ -3464,6 +3464,378 @@
           }
         }
       ]
+    },
+    {
+      "name": "Lesson 11 - RAG Advisors",
+      "description": "Start with embedding,openai. Run the two empty-retrieval comparisons before ingesting into a fresh in-memory store. Then load the Lesson 9 samples.",
+      "item": [
+        {
+          "name": "Advisor RAG with empty retrieval",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"How hot is the Sun?\",\n  \"topK\": 3,\n  \"similarityThreshold\": 0.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/advisor/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "advisor",
+                "ask"
+              ]
+            },
+            "description": "Use a fresh store for a guaranteed empty result. Expect a model call and a retrieved document count of zero."
+          }
+        },
+        {
+          "name": "Manual RAG with empty retrieval",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"How hot is the Sun?\",\n  \"topK\": 3,\n  \"similarityThreshold\": 0.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "ask"
+              ]
+            },
+            "description": "Use the same fresh store. Lesson 10 skips the chat call and returns its fixed insufficient-information response."
+          }
+        },
+        {
+          "name": "Ingest fictional Fiat TXT rules",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "docs/samples/fiat-withdrawal-rules.txt"
+                },
+                {
+                  "key": "sourceId",
+                  "type": "text",
+                  "value": "fiat-withdrawal-rules"
+                },
+                {
+                  "key": "category",
+                  "type": "text",
+                  "value": "operations"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/etl/ingest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "etl",
+                "ingest"
+              ]
+            },
+            "description": "Select docs/samples/fiat-withdrawal-rules.txt in the file field. Start the application with the Lesson 8 embedding profile."
+          }
+        },
+        {
+          "name": "Ingest fictional Fiat PDF rules",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "docs/samples/fiat-settlement-rules.pdf"
+                },
+                {
+                  "key": "sourceId",
+                  "type": "text",
+                  "value": "fiat-settlement-rules"
+                },
+                {
+                  "key": "category",
+                  "type": "text",
+                  "value": "operations"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/etl/ingest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "etl",
+                "ingest"
+              ]
+            },
+            "description": "Select docs/samples/fiat-settlement-rules.pdf in the file field. Start the application with the Lesson 8 embedding profile."
+          }
+        },
+        {
+          "name": "Request-level advisor · Large withdrawals",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who approves large withdrawals?\",\n  \"topK\": 3,\n  \"similarityThreshold\": 0.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/advisor/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "advisor",
+                "ask"
+              ]
+            },
+            "description": "Inspect the answer, advisor-retrieved documents, and their original metadata."
+          }
+        },
+        {
+          "name": "Manual RAG · Same question and settings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who approves large withdrawals?\",\n  \"topK\": 3,\n  \"similarityThreshold\": 0.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "ask"
+              ]
+            },
+            "description": "Compare the answer and source fields with the request-level advisor response."
+          }
+        },
+        {
+          "name": "Default advisor · Large withdrawals",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who approves large withdrawals?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/advisor/default",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "advisor",
+                "default"
+              ]
+            },
+            "description": "The dedicated client applies the advisor automatically using fixed topK 3 and threshold 0.5."
+          }
+        },
+        {
+          "name": "Filter by category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who approves large withdrawals?\",\n  \"topK\": 3,\n  \"similarityThreshold\": 0.5,\n  \"category\": \"operations\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/advisor/filter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "advisor",
+                "filter"
+              ]
+            },
+            "description": "Only chunks with the exact Lesson 9 category value operations are eligible."
+          }
+        },
+        {
+          "name": "Filter by sourceId · Settlement PDF",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who can release a settlement hold after reconciliation?\",\n  \"sourceId\": \"fiat-settlement-rules\",\n  \"topK\": 3,\n  \"similarityThreshold\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/advisor/filter",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "advisor",
+                "filter"
+              ]
+            },
+            "description": "Inspect the retrieved metadata, including sourceId and page_number."
+          }
+        },
+        {
+          "name": "Advisor RAG in Persian · Settlement holds",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"پس از تطبیق حساب‌ها چه کسی می‌تواند تعلیق تسویه را رفع کند؟\",\n  \"topK\": 3,\n  \"similarityThreshold\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/advisor/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "advisor",
+                "ask"
+              ]
+            },
+            "description": "Check which English chunks match the Persian question and compare the language of the answer."
+          }
+        }
+      ]
     }
   ]
 }

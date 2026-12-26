@@ -182,6 +182,16 @@ class EmbeddingEndpointsTests {
         }
     }
 
+    @Test
+    void advisorEndpointsRequireChatBeforeSearching() throws Exception {
+        for (String endpoint : List.of("/ask", "/default", "/filter")) {
+            mvc.perform(post("/api/v1/ai/rag/advisor" + endpoint).contentType("application/json").content("""
+                    {"question":"This query must not reach the fake embedding provider.","category":"operations"}
+                    """)).andExpect(status().isServiceUnavailable())
+                    .andExpect(jsonPath("$.detail").value("Advisor RAG requires the chat integration."));
+        }
+    }
+
     private ResultActions search(int topK, double threshold) throws Exception {
         return request("/search", """
                 {"query":"send my balance to a bank", "topK":%d, "similarityThreshold":%s}

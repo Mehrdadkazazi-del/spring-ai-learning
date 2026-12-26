@@ -78,6 +78,16 @@ class SpringAiLearningApplicationTests {
     }
 
     @Test
+    void advisorEndpointsReportMissingEmbeddingIntegration() throws Exception {
+        for (String endpoint : new String[]{"/ask", "/default", "/filter"}) {
+            mvc.perform(post("/api/v1/ai/rag/advisor" + endpoint).contentType(MediaType.APPLICATION_JSON).content("""
+                    {"question":"Who approves large withdrawals?","category":"operations"}
+                    """)).andExpect(status().isServiceUnavailable())
+                    .andExpect(jsonPath("$.detail").value("Advisor RAG requires the embedding integration."));
+        }
+    }
+
+    @Test
     void etlPreviewWorksWithoutEmbeddingsAndIngestReportsTheMissingStore() throws Exception {
         var file = new MockMultipartFile("file", "rules.txt", "text/plain",
                 "Dual approval is required.".getBytes(StandardCharsets.UTF_8));

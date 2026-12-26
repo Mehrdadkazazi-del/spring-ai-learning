@@ -141,3 +141,9 @@ Open **Lesson 09 — Document Processing, Chunking, and ETL** in Postman. The [L
 Use the `embedding` profile to retrieve Lesson 9 chunks with `POST /api/v1/ai/rag/retrieve` and inspect their prompt with `POST /api/v1/ai/rag/preview`. Add `openai` to generate a grounded answer with `POST /api/v1/ai/rag/ask` when retrieval finds evidence.
 
 Open **Lesson 10 - Manual RAG** in Postman for ingestion, retrieval settings, English and Persian questions, and a normal chat comparison. The [Lesson 10 guide](docs/lesson-10-manual-rag.md) covers configuration, response examples, and IntelliJ breakpoints.
+
+## Lesson 11 · Spring AI RAG Advisors
+
+With `embedding,openai`, use `/api/v1/ai/rag/advisor/ask` for a request-level `QuestionAnswerAdvisor`, `/default` for a dedicated client with fixed retrieval settings, and `/filter` to search by Lesson 9 category or source ID.
+
+Open **Lesson 11 - RAG Advisors** in Postman and compare it with manual RAG using the same sample documents and search settings. The [Lesson 11 guide](docs/lesson-11-rag-advisors.md) traces the advisor chain and explains what happens when retrieval is empty.
