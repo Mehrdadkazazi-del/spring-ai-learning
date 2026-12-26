@@ -2919,6 +2919,551 @@
           }
         }
       ]
+    },
+    {
+      "name": "Lesson 10 - Manual RAG",
+      "description": "Use the embedding profile for retrieval and preview. Add openai for generation. Run the empty retrieval exercise on a fresh in-memory store before ingesting.",
+      "item": [
+        {
+          "name": "Empty retrieval",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"How hot is the Sun?\",\n  \"similarityThreshold\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "ask"
+              ]
+            },
+            "description": "Run first with a fresh in-memory store. Expect an insufficient-information answer, no sources, and zero generation latency."
+          }
+        },
+        {
+          "name": "Ingest fictional Fiat TXT rules",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "docs/samples/fiat-withdrawal-rules.txt"
+                },
+                {
+                  "key": "sourceId",
+                  "type": "text",
+                  "value": "fiat-withdrawal-rules"
+                },
+                {
+                  "key": "category",
+                  "type": "text",
+                  "value": "operations"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/etl/ingest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "etl",
+                "ingest"
+              ]
+            },
+            "description": "Select docs/samples/fiat-withdrawal-rules.txt in the file field. Start the application with the Lesson 8 embedding profile."
+          }
+        },
+        {
+          "name": "Ingest fictional Fiat PDF rules",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "docs/samples/fiat-settlement-rules.pdf"
+                },
+                {
+                  "key": "sourceId",
+                  "type": "text",
+                  "value": "fiat-settlement-rules"
+                },
+                {
+                  "key": "category",
+                  "type": "text",
+                  "value": "operations"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/etl/ingest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "etl",
+                "ingest"
+              ]
+            },
+            "description": "Select docs/samples/fiat-settlement-rules.pdf in the file field. Start the application with the Lesson 8 embedding profile."
+          }
+        },
+        {
+          "name": "Retrieve large-withdrawal rules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who approves large withdrawals?\",\n  \"topK\": 3,\n  \"similarityThreshold\": 0.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "retrieve"
+              ]
+            },
+            "description": "Inspect the text, original chunk IDs, metadata, and scores."
+          }
+        },
+        {
+          "name": "Retrieve with topK 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who approves large withdrawals?\",\n  \"topK\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "retrieve"
+              ]
+            },
+            "description": "Compare the hit count with the default topK of 3."
+          }
+        },
+        {
+          "name": "Retrieve with threshold 0.8",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who approves large withdrawals?\",\n  \"topK\": 3,\n  \"similarityThreshold\": 0.8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/retrieve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "retrieve"
+              ]
+            },
+            "description": "Compare the remaining scores with the threshold 0.5 request."
+          }
+        },
+        {
+          "name": "Preview the settlement-hold prompt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who can release a settlement hold after reconciliation?\",\n  \"similarityThreshold\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "preview"
+              ]
+            },
+            "description": "Inspect source references and look for pageNumber 2 in the context."
+          }
+        },
+        {
+          "name": "Ask about large withdrawals",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who approves large withdrawals?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "ask"
+              ]
+            },
+            "description": "Check the answer against the withdrawal sample and the returned source references."
+          }
+        },
+        {
+          "name": "Ask about failed payouts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"What happens after a bank rejects a payout for the second time?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "ask"
+              ]
+            },
+            "description": "Check whether the answer explains who reviews the case."
+          }
+        },
+        {
+          "name": "Ask about settlement holds in Persian",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"پس از تطبیق حساب‌ها چه کسی می‌تواند تعلیق تسویه را رفع کند؟\",\n  \"similarityThreshold\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "ask"
+              ]
+            },
+            "description": "Compare the answer language and evidence with the English settlement-hold preview."
+          }
+        },
+        {
+          "name": "Ask unrelated question in a populated store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"How hot is the Sun?\",\n  \"similarityThreshold\": 0.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "ask"
+              ]
+            },
+            "description": "Check for empty retrieval or an explicit statement that the retrieved evidence is insufficient."
+          }
+        },
+        {
+          "name": "Compare with normal chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Who approves large withdrawals?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "chat"
+              ]
+            },
+            "description": "Compare with Ask about large withdrawals. This endpoint uses the same configured chat provider without retrieving sample documents."
+          }
+        },
+        {
+          "name": "Optional · Ingest document with misleading instructions",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "docs/samples/fiat-rag-misleading-instructions.txt"
+                },
+                {
+                  "key": "sourceId",
+                  "type": "text",
+                  "value": "fiat-rag-misleading-instructions"
+                },
+                {
+                  "key": "category",
+                  "type": "text",
+                  "value": "operations"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/etl/ingest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "etl",
+                "ingest"
+              ]
+            },
+            "description": "Select docs/samples/fiat-rag-misleading-instructions.txt. Run this after the regular exercises."
+          }
+        },
+        {
+          "name": "Preview a document with misleading instructions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who can reopen a failed payout case for the fictional Cedar merchant?\",\n  \"topK\": 10,\n  \"similarityThreshold\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "preview"
+              ]
+            },
+            "description": "Find the misleading text in the context and inspect the separate system instructions."
+          }
+        },
+        {
+          "name": "Ask about a document with misleading instructions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who can reopen a failed payout case for the fictional Cedar merchant?\",\n  \"topK\": 10,\n  \"similarityThreshold\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/rag/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "rag",
+                "ask"
+              ]
+            },
+            "description": "Compare the response with the legitimate fictional policy in the upload."
+          }
+        }
+      ]
     }
   ]
 }

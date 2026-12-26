@@ -135,3 +135,9 @@ The [Lesson 08 guide](docs/lesson-08-embeddings.md) covers provider setup, Postg
 Upload a UTF-8 TXT or text-based PDF to `POST /api/v1/ai/etl/preview` to inspect its chunks and metadata locally. `POST /api/v1/ai/etl/ingest` uses the Lesson 8 `embedding` profile and its vector store to make those chunks searchable.
 
 Open **Lesson 09 — Document Processing, Chunking, and ETL** in Postman. The [Lesson 09 guide](docs/lesson-09-document-etl.md) includes sample files, curl requests, and a Lesson 8 search exercise.
+
+## Lesson 10 · Manual Retrieval-Augmented Generation
+
+Use the `embedding` profile to retrieve Lesson 9 chunks with `POST /api/v1/ai/rag/retrieve` and inspect their prompt with `POST /api/v1/ai/rag/preview`. Add `openai` to generate a grounded answer with `POST /api/v1/ai/rag/ask` when retrieval finds evidence.
+
+Open **Lesson 10 - Manual RAG** in Postman for ingestion, retrieval settings, English and Persian questions, and a normal chat comparison. The [Lesson 10 guide](docs/lesson-10-manual-rag.md) covers configuration, response examples, and IntelliJ breakpoints.

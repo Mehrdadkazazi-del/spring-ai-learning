@@ -161,6 +161,27 @@ class EmbeddingEndpointsTests {
                 """).andExpect(status().isBadRequest());
     }
 
+    @Test
+    void ragGenerationRequiresChatOnlyWhenRetrievalFindsEvidence() throws Exception {
+        String id = "rag-chat-disabled";
+        store.add(List.of(org.springframework.ai.document.Document.builder().id(id).text("withdrawal").build()));
+        try {
+            String question = """
+                    {"question":"withdrawal","topK":1,"similarityThreshold":0.9}
+                    """;
+            mvc.perform(post("/api/v1/ai/rag/preview").contentType("application/json").content(question))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.retrievedDocuments[0].id").value(id));
+            mvc.perform(post("/api/v1/ai/rag/ask").contentType("application/json").content(question))
+                    .andExpect(status().isServiceUnavailable())
+                    .andExpect(jsonPath("$.detail").value("RAG generation requires the chat integration."));
+            mvc.perform(post("/api/v1/ai/rag/ask").contentType("application/json").content("""
+                    {"question":"deposit","topK":1,"similarityThreshold":0.9}
+                    """)).andExpect(status().isOk()).andExpect(jsonPath("$.retrievedSources").isEmpty());
+        } finally {
+            store.delete(List.of(id));
+        }
+    }
+
     private ResultActions search(int topK, double threshold) throws Exception {
         return request("/search", """
                 {"query":"send my balance to a bank", "topK":%d, "similarityThreshold":%s}
