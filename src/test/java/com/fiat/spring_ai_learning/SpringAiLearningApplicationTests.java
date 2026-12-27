@@ -19,6 +19,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -84,6 +85,17 @@ class SpringAiLearningApplicationTests {
                     {"question":"Who approves large withdrawals?","category":"operations"}
                     """)).andExpect(status().isServiceUnavailable())
                     .andExpect(jsonPath("$.detail").value("Advisor RAG requires the embedding integration."));
+        }
+    }
+
+    @Test
+    void advancedRagEndpointsReportMissingIntegrations() throws Exception {
+        for (String endpoint : new String[]{"/basic", "/rewrite", "/expand", "/retrieve", "/rerank", "/ask"}) {
+            String integration = endpoint.equals("/rewrite") || endpoint.equals("/expand") ? "chat" : "embedding";
+            mvc.perform(post("/api/v1/ai/rag/advanced" + endpoint).contentType(MediaType.APPLICATION_JSON).content("""
+                    {"question":"Who approves large withdrawals?"}
+                    """)).andExpect(status().isServiceUnavailable())
+                    .andExpect(jsonPath("$.detail").value(containsString(integration)));
         }
     }
 

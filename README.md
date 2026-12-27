@@ -147,3 +147,9 @@ Open **Lesson 10 - Manual RAG** in Postman for ingestion, retrieval settings, En
 With `embedding,openai`, use `/api/v1/ai/rag/advisor/ask` for a request-level `QuestionAnswerAdvisor`, `/default` for a dedicated client with fixed retrieval settings, and `/filter` to search by Lesson 9 category or source ID.
 
 Open **Lesson 11 - RAG Advisors** in Postman and compare it with manual RAG using the same sample documents and search settings. The [Lesson 11 guide](docs/lesson-11-rag-advisors.md) traces the advisor chain and explains what happens when retrieval is empty.
+
+## Lesson 12 · Advanced RAG
+
+Use `RetrievalAugmentationAdvisor` to compose query rewriting, expansion, vector retrieval, document joining, local reranking, and context augmentation. The `/api/v1/ai/rag/advanced` endpoints let you inspect individual stages and enable them independently in `/ask`.
+
+Open **Lesson 12 - Advanced RAG** in Postman to load the fictional Lesson 9 documents and compare Lessons 10–12. The [Lesson 12 guide](docs/lesson-12-advanced-rag.md) covers the pipeline, provider profiles, model calls, and IntelliJ breakpoints.
